@@ -1,5 +1,6 @@
 [project]
 name = "calendar"
+version = "0.1.0"
 description = "Printable calendar with week numbers"
 authors = [
     {name = "teutoburg",email = "ghost@instruct.at"}
@@ -11,8 +12,11 @@ dependencies = [
     "pyyaml (>=6.0,<7.0)",
 ]
 
+[project.scripts]
+calendar-app = "calendar_app.cli:main"
+
 [tool.poetry]
-package-mode = false
+packages = [{include = "calendar_app"}]
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=9.0.3,<10.0"

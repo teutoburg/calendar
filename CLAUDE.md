@@ -9,23 +9,25 @@ calendar_app/
     __init__.py           # Re-exports HTMLCalendarWithWeekNumbers
     calendar_gen.py       # Core calendar class (extends LocaleHTMLCalendar)
     holidays_loader.py    # Public holidays (via `holidays` pkg) + university holidays (YAML)
-    cli.py                # argparse CLI entry point
+    cli.py                # argparse CLI, exposed as the `calendar-app` command
     __main__.py           # Enables `python -m calendar_app`
 calendar.css              # Stylesheet (linked by generated HTML, not embedded)
 tests/
     test_weeknumber.py    # Week number calculation + formatmonthname bug fix test
     test_holidays.py      # Holiday loading, expansion, public holiday lookup
 test_holidays.yaml        # Example university holidays file
-pyproject.toml            # Poetry project config
+pyproject.toml            # Poetry project config, incl. `calendar-app` entry point
+poetry.lock               # Locked dependency versions
 TODO.md                   # Original feature wishlist (all items now implemented)
 ```
 
 ## Usage
 ```bash
-python -m calendar_app 2026                          # Full year, default locale de_AT
-python -m calendar_app 2026 -m 3 6                   # March through June
-python -m calendar_app 2026 --holidays holidays.yaml # With university holidays
-python -m calendar_app 2026 -o output.html -l de_DE  # Custom output + locale
+poetry install                                        # First-time setup
+poetry run calendar-app 2026                          # Full year, default locale de_AT
+poetry run calendar-app 2026 -m 3 6                   # March through June
+poetry run calendar-app 2026 --holidays holidays.yaml # With university holidays
+poetry run calendar-app 2026 -o output.html -l de_DE  # Custom output + locale
 ```
 
 ## Key Design Decisions
@@ -56,12 +58,12 @@ A public holiday on a weekend correctly gets the darkest shade because `.holiday
 
 ## Running Tests
 ```bash
-python -m pytest tests/ -v
+poetry run pytest -v
 ```
 
 ## Previous State
 The project was originally a single `print_calendar.py` script with hardcoded year (2026), locale (`de_AT`), and output filename (`caltest.html`). It was restructured into the `calendar_app` package and `print_calendar.py` was deleted. The `TODO.md` items (margins, holidays, shading, CLI, CSS cleanup, unit tests) have all been implemented.
 
 ## Notes
-- The system running this has Python 3.11 (not 3.13 as pyproject.toml specifies). All code is compatible with 3.10+.
-- Poetry is not on the shell PATH in this environment; `pip install` was used directly for dependency management.
+- Requires Python 3.13+ (see `pyproject.toml`).
+- Use Poetry for everything: `poetry add` for dependencies, `poetry run` for commands. Don't `pip install` directly.
