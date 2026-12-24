@@ -18,7 +18,6 @@ tests/
 test_holidays.yaml        # Example university holidays file
 pyproject.toml            # Poetry project config, incl. `calendar-app` entry point
 poetry.lock               # Locked dependency versions
-TODO.md                   # Original feature wishlist (all items now implemented)
 ```
 
 ## Usage
@@ -62,7 +61,7 @@ poetry run pytest -v
 ```
 
 ## Previous State
-The project was originally a single `print_calendar.py` script with hardcoded year (2026), locale (`de_AT`), and output filename (`caltest.html`). It was restructured into the `calendar_app` package and `print_calendar.py` was deleted. The `TODO.md` items (margins, holidays, shading, CLI, CSS cleanup, unit tests) have all been implemented.
+The project was originally a single `print_calendar.py` script with hardcoded year (2026), locale (`de_AT`), and output filename (`caltest.html`). It was restructured into the `calendar_app` package and `print_calendar.py` was deleted. The original feature wishlist (margins, holidays, shading, CLI, CSS cleanup, unit tests) has been fully implemented; its `TODO.md` was removed. Track new work as GitHub issues.
 
 ## Notes
 - Requires Python 3.13+ (see `pyproject.toml`).
