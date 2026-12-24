@@ -120,7 +120,7 @@ When categories overlap (e.g. a public holiday falls on a weekend), the stronger
 1. Open the generated HTML file in a browser
 2. Open print dialog (Ctrl+P / Cmd+P)
 3. Set the layout to **Landscape**
-4. Set margins to **None** or **Minimum** (the CSS already handles margins)
+4. Leave margins on **Default** so the 3mm set in the CSS applies (each month is sized to fill exactly that page; larger margins would push it onto a second page)
 5. Disable headers and footers for a cleaner result
 6. Print or save as PDF
 

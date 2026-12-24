@@ -168,6 +168,9 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
         with StringIO() as stream:
             stream.write(f"<table class=\"{self.cssclass_month}\">\n")
             stream.write(
+                "<colgroup><col class=\"weeknumber-col\"><col span=\"7\"></colgroup>\n"
+            )
+            stream.write(
                 self.formatmonthname(theyear, themonth, withyear=withyear)
             )
             stream.write("\n")

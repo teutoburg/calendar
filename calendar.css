@@ -1,17 +1,3 @@
-@media print {
-  @page { size: A4 landscape; margin: 3mm; }
-
-  table {
-    page-break-after: always;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .month {
-    margin: 0.3em 0;
-  }
-}
-
 body {
   font-family: sans-serif;
   text-align: center;
@@ -89,18 +75,51 @@ td {
   background: #f0f0f0;
 }
 
-/* Week number column */
+/* Week number column. With table-layout: fixed, the width has to be set on
+   the <col>, since the first row is the month name spanning all columns. */
+col.weeknumber-col {
+  width: 2em;
+}
+
 .weeknumber {
   font-size: 0.75em;
   color: #666;
   text-align: center;
   background-color: #f9f9f9;
-  width: 2em;
-  min-width: 2em;
-  max-width: 2em;
   border: 1px solid #444;
 }
 
 .noday {
   background-color: #f7f7f7;
+}
+
+/* Keep last: overrides the screen styles above */
+@media print {
+  @page { size: A4 landscape; margin: 3mm; }
+
+  table {
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Fill the page: A4 height (210mm) minus @page margins (2 x 3mm),
+     minus 1mm so rounding never spills onto an extra page. */
+  table.month {
+    height: 203mm;
+    margin: 0;
+  }
+
+  /* Only rows without a fixed height absorb the extra space, so let the
+     week rows stretch while headers and holiday range rows stay compact. */
+  tr:not(.holiday-range-label) > td {
+    height: auto;
+  }
+
+  /* Extra space is shared in proportion to content height. Make the week
+     number cell the tallest in every row (taller than holiday label + day
+     number), so all weeks end up equally high. */
+  tr:not(.holiday-range-label) > td.weeknumber {
+    padding-bottom: 3em;
+  }
 }
