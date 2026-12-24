@@ -4,20 +4,22 @@ A printable HTML calendar generator with ISO week numbers, public holiday detect
 
 ## Installation
 
-Requires Python 3.10 or later.
+Requires Python 3.13 or later and [Poetry](https://python-poetry.org/docs/#installation).
 
-Install the dependencies:
+Install the project and its locked dependencies from the repository root:
 
 ```bash
-pip install more-itertools holidays pyyaml
+poetry install
 ```
+
+This also installs the `calendar-app` command used below into the project's virtual environment.
 
 ## Quick Start
 
 Generate a full-year calendar for 2026:
 
 ```bash
-python -m calendar_app 2026
+poetry run calendar-app 2026
 ```
 
 This creates `calendar.html` in the current directory. Open it in a browser and use the print dialog (Ctrl+P) to export as PDF. The output is optimised for A4 landscape with one month per page.
@@ -25,7 +27,7 @@ This creates `calendar.html` in the current directory. Open it in a browser and 
 ## Usage
 
 ```
-python -m calendar_app YEAR [OPTIONS]
+poetry run calendar-app YEAR [OPTIONS]
 ```
 
 ### Arguments
@@ -48,19 +50,19 @@ python -m calendar_app YEAR [OPTIONS]
 Generate only the summer semester (March through July):
 
 ```bash
-python -m calendar_app 2026 -m 3 7
+poetry run calendar-app 2026 -m 3 7
 ```
 
 Generate a calendar with German locale and custom output path:
 
 ```bash
-python -m calendar_app 2026 -l de_DE -o semester_plan.html
+poetry run calendar-app 2026 -l de_DE -o semester_plan.html
 ```
 
 Generate a calendar with university holidays:
 
 ```bash
-python -m calendar_app 2026 --holidays uni_holidays.yaml
+poetry run calendar-app 2026 --holidays uni_holidays.yaml
 ```
 
 ## Holidays
@@ -127,6 +129,5 @@ When categories overlap (e.g. a public holiday falls on a weekend), the stronger
 ## Running Tests
 
 ```bash
-pip install pytest
-python -m pytest tests/ -v
+poetry run pytest -v
 ```
