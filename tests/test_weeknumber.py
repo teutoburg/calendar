@@ -41,3 +41,10 @@ class TestFormatMonthName:
         result = cal.formatmonthname(2026, 1)
         assert 'colspan="8"' in result
         assert 'colspan="7"' not in result
+
+
+class TestFormatMonth:
+    def test_narrow_week_number_column(self):
+        # table-layout: fixed ignores widths set on cells below the first row
+        html = HTMLCalendarWithWeekNumbers(locale="de_AT").formatmonth(2026, 8)
+        assert '<colgroup><col class="weeknumber-col"><col span="7"></colgroup>' in html

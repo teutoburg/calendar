@@ -43,8 +43,9 @@ python -m calendar_app 2026 -o output.html -l de_DE  # Custom output + locale
 A public holiday on a weekend correctly gets the darkest shade because `.holiday-public` is declared last in CSS.
 
 ### Calendar Table Layout
-- 8 columns: 1 week-number column (fixed 2em width) + 7 day columns
+- 8 columns: 1 week-number column (2em, set via `<col>` because `table-layout: fixed` only looks at `<col>`/first row) + 7 day columns
 - `table-layout: fixed` for consistent column sizing
+- In print, `table.month` has a fixed height (A4 landscape minus `@page` margins); week rows share the leftover space equally. If you change the `@page` size or margin, update that height too.
 - `colspan="8"` on month name header (was a bug — originally said 8 but the `.replace()` result wasn't assigned)
 
 ## Dependencies
