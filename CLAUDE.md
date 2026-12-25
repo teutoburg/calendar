@@ -14,6 +14,7 @@ calendar_app/
 calendar.css              # Stylesheet (linked by generated HTML, not embedded)
 tests/
     test_weeknumber.py    # Week number calculation + formatmonthname bug fix test
+    test_holiday_range.py # Markers for multi-day university holidays
     test_holidays.py      # Holiday loading, expansion, public holiday lookup
     test_cli.py           # CLI error handling
 test_holidays.yaml        # Example university holidays file
@@ -35,7 +36,7 @@ poetry run calendar-app 2026 -o output.html -l de_DE  # Custom output + locale
 ### Holiday System
 - **Public holidays**: Derived automatically from locale using the `holidays` package. Country code is extracted from the locale string (e.g. `de_AT` → `AT`).
 - **University holidays**: Loaded from an optional YAML file. Two formats: single `date:` or `start:`/`end:` range.
-- **Range display**: Multi-day university holidays get a narrow spanning `<tr class="holiday-range-label">` below the week row instead of repeating the name in every cell. Single-day university holidays get an inline label like public holidays.
+- **Range display**: Multi-day university holidays get one `<span class="holiday-range">` per week, placed in the first affected day's cell. It is absolutely positioned and stretched over the affected days via the `--days` CSS variable (line = border, so it prints even without background graphics). Single-day university holidays get an inline label like public holidays.
 
 ### CSS Shading Hierarchy (cascade order, lightest → strongest)
 1. `.holiday-uni` — `#f0f0f0` (lightest)

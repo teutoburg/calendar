@@ -17,16 +17,22 @@ table {
   width: 100%;
   margin: auto;
   border: none;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
 }
 
+/* Grid lines: the table draws the top and left edge, each cell its right and
+   bottom edge. Collapsed borders don't work here: browsers may paint the
+   backgrounds of positioned cells (see td) over them. */
 table.month {
-  border: 1px solid #444;
+  border: solid #444;
+  border-width: 1px 0 0 1px;
 }
 
 th, td {
-  border: 1px solid #444;
+  border: solid #444;
+  border-width: 0 1px 1px 0;
   padding: 0.3em;
 }
 
@@ -37,6 +43,7 @@ th {
 }
 
 td {
+  position: relative; /* anchor for .holiday-range */
   height: 4.5em;
   vertical-align: top;
   text-align: left;
@@ -66,13 +73,22 @@ td {
   text-overflow: ellipsis;
 }
 
-.holiday-range-label td {
-  font-size: 0.6em;
-  color: #999;
-  height: 1.2em;
-  padding: 0;
-  text-align: center;
-  background: #f0f0f0;
+/* Multi-day university holidays: line with the name above it. Sits in the first
+   day's cell and extends over --days cells plus the 1px borders between them. */
+.holiday-range {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 3px;
+  box-sizing: border-box;
+  width: calc(var(--days) * (100% + 1px) - 1px);
+  padding: 0 0.4em 0.1em;
+  border-bottom: 3px solid #777;
+  font-size: 0.65em;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Week number column. With table-layout: fixed, the width has to be set on
@@ -86,7 +102,6 @@ col.weeknumber-col {
   color: #666;
   text-align: center;
   background-color: #f9f9f9;
-  border: 1px solid #444;
 }
 
 .noday {
@@ -111,15 +126,15 @@ col.weeknumber-col {
   }
 
   /* Only rows without a fixed height absorb the extra space, so let the
-     week rows stretch while headers and holiday range rows stay compact. */
-  tr:not(.holiday-range-label) > td {
+     week rows stretch while the headers stay compact. */
+  td {
     height: auto;
   }
 
   /* Extra space is shared in proportion to content height. Make the week
      number cell the tallest in every row (taller than holiday label + day
      number), so all weeks end up equally high. */
-  tr:not(.holiday-range-label) > td.weeknumber {
+  td.weeknumber {
     padding-bottom: 3em;
   }
 }

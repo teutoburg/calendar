@@ -94,7 +94,7 @@ holidays:
 
 A single file can contain any number of entries mixing both formats. See `test_holidays.yaml` for a complete example.
 
-**How ranges are displayed:** Rather than repeating the name in every day cell, multi-day university holidays show a label row that spans the relevant days within each week. This keeps the calendar readable even for long breaks like summer holidays.
+**How ranges are displayed:** Rather than repeating the name in every day cell, multi-day university holidays are marked by a thin line along the bottom of the affected days, with the name above it once per week. The line covers exactly the days of the holiday, so it also shows where a break starts or ends mid-week.
 
 ## Visual Design
 
