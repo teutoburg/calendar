@@ -16,6 +16,7 @@ tests/
     test_weeknumber.py    # Week number calculation + formatmonthname bug fix test
     test_holiday_range.py # Markers for multi-day university holidays
     test_holidays.py      # Holiday loading, expansion, public holiday lookup
+    test_locale.py        # Locale lookup with UTF-8 fallback
     test_cli.py           # CLI error handling
 test_holidays.yaml        # Example university holidays file
 pyproject.toml            # Poetry project config, incl. `calendar-app` entry point
@@ -37,6 +38,9 @@ poetry run calendar-app 2026 -o output.html -l de_DE  # Custom output + locale
 - **Public holidays**: Derived automatically from locale using the `holidays` package. Country code is extracted from the locale string (e.g. `de_AT` → `AT`).
 - **University holidays**: Loaded from an optional YAML file. Two formats: single `date:` or `start:`/`end:` range.
 - **Range display**: Multi-day university holidays get one `<span class="holiday-range">` per week, placed in the first affected day's cell. It is absolutely positioned and stretched over the affected days via the `--days` CSS variable (line = border, so it prints even without background graphics). Single-day university holidays get an inline label like public holidays.
+
+### Locale Lookup
+- Python expands `de_AT` to `de_AT.ISO8859-1`, which many systems don't have. `resolve_locale()` in `calendar_gen.py` therefore falls back to `de_AT.UTF-8`.
 
 ### CSS Shading Hierarchy (cascade order, lightest → strongest)
 1. `.holiday-uni` — `#f0f0f0` (lightest)

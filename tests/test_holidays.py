@@ -78,6 +78,10 @@ class TestGetPublicHolidays:
         assert date(2026, 1, 1) in holidays
         assert date(2026, 12, 25) in holidays
 
+    @pytest.mark.parametrize("locale", ["de_AT.UTF-8", "de_AT.utf8", "de_AT@euro"])
+    def test_ignores_encoding_and_modifier(self, locale):
+        assert get_public_holidays(2026, locale) == get_public_holidays(2026, "de_AT")
+
     def test_returns_names(self):
         holidays = get_public_holidays(2026, "de_AT")
         assert isinstance(holidays[date(2026, 1, 1)], str)

@@ -1,12 +1,33 @@
 # -*- coding: utf-8 -*-
 
 import calendar
+import locale as locale_lib
 from datetime import date, timedelta
 from io import StringIO
 
 from more_itertools import first_true
 
 from calendar_app.holidays_loader import UniversityHoliday, expand_university_holidays
+
+
+def resolve_locale(locale: str) -> str:
+    """Return the name under which the locale is installed on this system.
+
+    Python expands a name without encoding to a legacy one (de_AT becomes
+    de_AT.ISO8859-1), but many systems only have the UTF-8 variant.
+    Raises locale.Error if neither is installed.
+    """
+    candidates = [locale]
+    if "." not in locale and "@" not in locale:
+        candidates.append(f"{locale}.UTF-8")
+
+    for candidate in candidates:
+        try:
+            with calendar.different_locale(candidate):
+                return candidate
+        except locale_lib.Error:
+            continue
+    raise locale_lib.Error(f"locale '{locale}' is not installed on this system")
 
 
 class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
@@ -24,7 +45,7 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
         public_holidays: dict[date, str] | None = None,
         university_holidays: list[UniversityHoliday] | None = None,
     ):
-        super().__init__(locale=locale)
+        super().__init__(locale=resolve_locale(locale))
         self._public_holidays: dict[date, str] = public_holidays or {}
         self._university_holidays: list[UniversityHoliday] = university_holidays or []
         self._uni_lookup = expand_university_holidays(self._university_holidays)

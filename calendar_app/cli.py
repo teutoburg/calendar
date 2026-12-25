@@ -1,5 +1,5 @@
 import argparse
-import sys
+import locale
 
 from calendar_app.calendar_gen import HTMLCalendarWithWeekNumbers
 from calendar_app.holidays_loader import (
@@ -52,13 +52,26 @@ def main(argv: list[str] | None = None) -> None:
         uni_holidays = load_university_holidays(args.holidays)
     except OSError as err:
         parser.error(f"Cannot read holidays file '{args.holidays}': {err.strerror}")
-    public_holidays = get_public_holidays(args.year, args.locale)
 
-    cal = HTMLCalendarWithWeekNumbers(
-        locale=args.locale,
-        public_holidays=public_holidays,
-        university_holidays=uni_holidays,
-    )
+    try:
+        public_holidays = get_public_holidays(args.year, args.locale)
+    except NotImplementedError:
+        parser.error(
+            f"No public holidays available for locale '{args.locale}'. "
+            "Use the form language_COUNTRY, e.g. de_AT."
+        )
+
+    try:
+        cal = HTMLCalendarWithWeekNumbers(
+            locale=args.locale,
+            public_holidays=public_holidays,
+            university_holidays=uni_holidays,
+        )
+    except locale.Error:
+        parser.error(
+            f"Locale '{args.locale}' is not installed on this system. "
+            "Install it or choose another one with --locale."
+        )
 
     html = cal.generate_pages(
         args.year,

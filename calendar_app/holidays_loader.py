@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -15,7 +16,9 @@ class UniversityHoliday:
 
 
 def get_public_holidays(year: int, locale: str) -> dict[date, str]:
-    country = locale.split("_")[-1].upper()
+    # Drop encoding and modifier, e.g. de_AT.UTF-8 or de_AT@euro
+    name = re.split(r"[.@]", locale)[0]
+    country = name.split("_")[-1].upper()
     country_holidays = holidays_lib.country_holidays(country, years=year)
     return dict(country_holidays.items())
 
