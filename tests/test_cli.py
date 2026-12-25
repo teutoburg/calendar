@@ -18,7 +18,7 @@ def test_missing_holidays_file_exits_with_error(tmp_path, capsys):
 @pytest.mark.parametrize(
     ("locale", "message"),
     [
-        ("xx_XX", "Locale 'xx_XX' is not installed"),
+        ("xx_AT", "Locale 'xx_AT' is not installed"),
         # Always installed, but has no country to look up holidays for
         ("C", "No public holidays available for locale 'C'"),
     ],

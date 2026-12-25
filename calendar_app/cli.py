@@ -1,5 +1,4 @@
 import argparse
-import calendar
 import locale
 
 from calendar_app.calendar_gen import HTMLCalendarWithWeekNumbers
@@ -50,16 +49,6 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("Invalid month range. Must be 1 <= START <= END <= 12.")
 
     try:
-        with calendar.different_locale(args.locale):
-            pass
-    except locale.Error:
-        parser.error(
-            f"Locale '{args.locale}' is not installed on this system "
-            f"(looked for '{locale.normalize(args.locale)}'). "
-            "Install it or choose another one with --locale."
-        )
-
-    try:
         uni_holidays = load_university_holidays(args.holidays)
     except OSError as err:
         parser.error(f"Cannot read holidays file '{args.holidays}': {err.strerror}")
@@ -72,11 +61,17 @@ def main(argv: list[str] | None = None) -> None:
             "Use the form language_COUNTRY, e.g. de_AT."
         )
 
-    cal = HTMLCalendarWithWeekNumbers(
-        locale=args.locale,
-        public_holidays=public_holidays,
-        university_holidays=uni_holidays,
-    )
+    try:
+        cal = HTMLCalendarWithWeekNumbers(
+            locale=args.locale,
+            public_holidays=public_holidays,
+            university_holidays=uni_holidays,
+        )
+    except locale.Error:
+        parser.error(
+            f"Locale '{args.locale}' is not installed on this system. "
+            "Install it or choose another one with --locale."
+        )
 
     html = cal.generate_pages(
         args.year,
