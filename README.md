@@ -42,7 +42,7 @@ poetry run calendar-app YEAR [OPTIONS]
 |---|---|---|
 | `-m, --months START END` | `1 12` | Month range to include (inclusive) |
 | `-o, --output FILE` | `calendar.html` | Output HTML filename |
-| `-l, --locale LOCALE` | `de_AT` | Locale for weekday/month names and public holidays |
+| `-l, --locale LOCALE` | `de_AT` | Locale for weekday/month names and public holidays (must be installed on your system) |
 | `--holidays FILE` | *(none)* | Path to a university holidays YAML file |
 
 ### Examples
