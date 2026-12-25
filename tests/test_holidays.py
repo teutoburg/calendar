@@ -16,8 +16,9 @@ class TestLoadUniversityHolidays:
     def test_none_returns_empty(self):
         assert load_university_holidays(None) == []
 
-    def test_nonexistent_file_returns_empty(self):
-        assert load_university_holidays("/nonexistent/path.yaml") == []
+    def test_nonexistent_file_raises(self):
+        with pytest.raises(FileNotFoundError):
+            load_university_holidays("/nonexistent/path.yaml")
 
     def test_single_day_entry(self):
         yaml_content = """

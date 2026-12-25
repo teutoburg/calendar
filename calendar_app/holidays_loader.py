@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
-from pathlib import Path
 
 import holidays as holidays_lib
 import yaml
@@ -24,11 +23,8 @@ def get_public_holidays(year: int, locale: str) -> dict[date, str]:
 def load_university_holidays(filepath: str | None) -> list[UniversityHoliday]:
     if filepath is None:
         return []
-    path = Path(filepath)
-    if not path.exists():
-        return []
 
-    with open(path, encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
     if not data or "holidays" not in data:

@@ -15,6 +15,7 @@ calendar.css              # Stylesheet (linked by generated HTML, not embedded)
 tests/
     test_weeknumber.py    # Week number calculation + formatmonthname bug fix test
     test_holidays.py      # Holiday loading, expansion, public holiday lookup
+    test_cli.py           # CLI error handling
 test_holidays.yaml        # Example university holidays file
 pyproject.toml            # Poetry project config, incl. `calendar-app` entry point
 poetry.lock               # Locked dependency versions
