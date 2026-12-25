@@ -48,8 +48,11 @@ def main(argv: list[str] | None = None) -> None:
     if not (1 <= start_month <= end_month <= 12):
         parser.error("Invalid month range. Must be 1 <= START <= END <= 12.")
 
+    try:
+        uni_holidays = load_university_holidays(args.holidays)
+    except OSError as err:
+        parser.error(f"Cannot read holidays file '{args.holidays}': {err.strerror}")
     public_holidays = get_public_holidays(args.year, args.locale)
-    uni_holidays = load_university_holidays(args.holidays)
 
     cal = HTMLCalendarWithWeekNumbers(
         locale=args.locale,

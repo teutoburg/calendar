@@ -6,7 +6,7 @@ from io import StringIO
 
 from more_itertools import first_true
 
-from calendar_app.holidays_loader import UniversityHoliday
+from calendar_app.holidays_loader import UniversityHoliday, expand_university_holidays
 
 
 class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
@@ -27,12 +27,7 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
         super().__init__(locale=locale)
         self._public_holidays: dict[date, str] = public_holidays or {}
         self._university_holidays: list[UniversityHoliday] = university_holidays or []
-        self._uni_lookup: dict[date, UniversityHoliday] = {}
-        for uh in self._university_holidays:
-            d = uh.start
-            while d <= uh.end:
-                self._uni_lookup[d] = uh
-                d = date.fromordinal(d.toordinal() + 1)
+        self._uni_lookup = expand_university_holidays(self._university_holidays)
         self._current_year = 0
         self._current_month = 0
 
