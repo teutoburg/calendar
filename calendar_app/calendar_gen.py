@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 
 from more_itertools import first_true
@@ -41,11 +41,13 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
 
         css_classes = [self.cssclasses[weekday]]
         label_html = ""
+        marker_html = ""
 
         d = date(self._current_year, self._current_month, day)
 
         if d in self._uni_lookup:
             css_classes.append("holiday-uni")
+            marker_html = self._format_range_marker(d)
 
         if d in self._public_holidays:
             css_classes.append("holiday-public")
@@ -60,7 +62,7 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
                 )
 
         cls = " ".join(css_classes)
-        return f'<td class="{cls}">{label_html}{day}</td>'
+        return f'<td class="{cls}">{label_html}{day}{marker_html}</td>'
 
     def formatweek(
         self,
@@ -80,67 +82,39 @@ class HTMLCalendarWithWeekNumbers(calendar.LocaleHTMLCalendar):
         except ValueError:
             week_number = "&nbsp;"
 
-        out = (
+        return (
             f"<tr>\n"
             f"<td class=\"weeknumber\">{week_number}</td>\n"
             f"{week_html}</tr>\n"
         )
 
-        range_row = self._format_range_row(theweek, theyear, themonth)
-        if range_row:
-            out += range_row
+    def _format_range_marker(self, d: date) -> str:
+        """Marker for a multi-day university holiday, spanning its days this week.
 
-        return out
-
-    def _format_range_row(
-        self,
-        theweek: list[tuple[int, int]],
-        theyear: int,
-        themonth: int,
-    ) -> str:
-        if theyear == 0 or themonth == 0:
+        Only the first of those days carries the marker, other days return "".
+        """
+        uh = self._uni_lookup[d]
+        if uh.start == uh.end:
             return ""
 
-        active_ranges: list[tuple[int, int, str]] = []
-        i = 0
-        while i < len(theweek):
-            day, _ = theweek[i]
-            if day == 0:
-                i += 1
-                continue
-            d = date(theyear, themonth, day)
-            if d in self._uni_lookup:
-                uh = self._uni_lookup[d]
-                if uh.start != uh.end:
-                    start_idx = i
-                    while (
-                        i < len(theweek)
-                        and theweek[i][0] != 0
-                        and date(theyear, themonth, theweek[i][0]) in self._uni_lookup
-                        and self._uni_lookup[date(theyear, themonth, theweek[i][0])] is uh
-                    ):
-                        i += 1
-                    active_ranges.append((start_idx, i - 1, uh.name))
-                    continue
-            i += 1
+        # Consecutive days of this holiday within the same week and month
+        def continues(day: date) -> bool:
+            return (
+                day.month == d.month
+                and day.isocalendar().week == d.isocalendar().week
+                and self._uni_lookup.get(day) is uh
+            )
 
-        if not active_ranges:
+        one_day = timedelta(days=1)
+        if continues(d - one_day):
             return ""
+        n_days = 1
+        while continues(d + n_days * one_day):
+            n_days += 1
 
-        cells = ['<td class="weeknumber"></td>']
-        col = 0
-        for start_idx, end_idx, name in active_ranges:
-            while col < start_idx:
-                cells.append("<td></td>")
-                col += 1
-            span = end_idx - start_idx + 1
-            cells.append(f'<td colspan="{span}">{name}</td>')
-            col = end_idx + 1
-        while col < 7:
-            cells.append("<td></td>")
-            col += 1
-
-        return f'<tr class="holiday-range-label">{"".join(cells)}</tr>\n'
+        return (
+            f'<span class="holiday-range" style="--days: {n_days}">{uh.name}</span>'
+        )
 
     def formatmonthname(
         self,
